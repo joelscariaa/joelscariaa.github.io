@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joel Scaria — AI/ML Engineer</title>
+<meta name="description" content="Joel Scaria — AI/ML engineer and final-year B.Tech student at CHRIST University, Bengaluru.">
+<meta name="theme-color" content="#131313">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 14 218 182'%3E%3Crect x='72' y='14' width='218' height='182' rx='40' fill='%23131313'/%3E%3Cg stroke='%23f2f2f2' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M100 62L100 140M100 62L181 107M100 62L182 173M100 140L181 37M100 140L181 107M181 37L262 122M181 107L262 122M182 173L262 122'/%3E%3C/g%3E%3Cg fill='%23f2f2f2'%3E%3Ccircle cx='100' cy='62' r='24'/%3E%3Ccircle cx='100' cy='140' r='25'/%3E%3Ccircle cx='181' cy='37' r='20'/%3E%3Ccircle cx='181' cy='107' r='20'/%3E%3Ccircle cx='182' cy='173' r='20'/%3E%3Ccircle cx='262' cy='122' r='25'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#131313; --fg:#ededed; --mid:#a6a6a6; --dim:#6e6e6e; --rule:rgba(255,255,255,.1);
+  --block:#f2f2f2;
+  --red:#ff3b2f;
+  --gut:clamp(20px,3.2vw,52px);
+  --font:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100svh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--block);color:var(--bg)}
+:focus-visible{outline:1.5px solid var(--fg);outline-offset:4px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- reveal (white-block "censor" wipe) ---------- */
+[data-r]:not(.rv-ready){opacity:0}
+.rv-host{position:relative}
+.rv-layer{position:absolute;inset:0;pointer-events:none;z-index:3;display:block}
+.rv-cell{position:absolute;display:block;background:var(--block);will-change:transform}
+.no-js [data-r]{opacity:1}
+
+/* ---------- shared frame ---------- */
+.frame{min-height:100svh;padding:0 var(--gut);display:flex;flex-direction:column}
+.dots{display:block;width:calc(100% + var(--gut)*2);margin:0 calc(var(--gut)*-1);height:96px;flex:none}
+.dots.lava-full{position:fixed;inset:0;width:100%;height:100%;margin:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.dots.lava-full.on{opacity:1}
+.dots-space{height:96px;flex:none}
+.home{position:relative;z-index:1}
+.legal{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:22px 0 26px;font-size:11.5px;color:var(--dim);letter-spacing:.01em}
+.legal a{transition:color .2s}
+.legal a:hover{color:var(--fg)}
+
+/* link underline */
+.ul{position:relative;display:inline-block}
+.ul::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.ul:hover::after,.ul:focus-visible::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- home ---------- */
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);gap:32px;padding-top:clamp(28px,6vh,64px)}
+.quote blockquote{font-weight:300;font-size:clamp(24px,2.35vw,38px);line-height:1.14;letter-spacing:-.018em;max-width:15ch}
+.quote figcaption{margin-top:18px;font-size:13px;color:var(--mid);letter-spacing:.01em}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cols li{line-height:1;padding:5px 0}
+.cols a{font-weight:600;font-size:15px;letter-spacing:-.005em;color:var(--fg)}
+.cols a .ext{display:inline-block;margin-left:4px;font-weight:500;color:var(--mid);transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.cols a:hover .ext{transform:translate(2px,-2px)}
+.brand{margin-top:auto;padding-top:56px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.2em;align-items:center;
+  font-size:clamp(48px,8.6vw,160px)}
+.brand .mark{grid-column:1;grid-row:1;display:block;height:.7em;width:auto;align-self:center;transform:translateY(.02em)}
+.brand h1{grid-column:2;grid-row:1;font-size:1em;font-weight:800;color:var(--red);letter-spacing:-.045em;line-height:.9;white-space:nowrap;padding-right:.06em;text-transform:uppercase}
+.brand .sub{grid-column:2;grid-row:2;margin-top:clamp(10px,1.3vw,22px);font-size:clamp(17px,1.9vw,30px);font-weight:300;letter-spacing:-.01em;color:var(--fg);justify-self:start}
+.home .legal{padding-top:clamp(28px,5vh,56px)}
+
+/* ---------- inner pages ---------- */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:6px}
+.bar .home-link{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.01em;text-transform:uppercase}
+.bar .home-link svg{height:22px;width:auto;display:block}
+.bar .right{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--mid)}
+.bar .right a{color:var(--fg);font-weight:500}
+.pg-head{padding:clamp(48px,11vh,120px) 0 clamp(28px,5vh,56px)}
+.pg-head .idx{font-size:13px;color:var(--mid);letter-spacing:.02em;margin-bottom:18px;display:inline-block}
+.pg-head h2{color:var(--red);font-weight:800;font-size:clamp(52px,9.2vw,160px);letter-spacing:-.058em;line-height:.92}
+.lead{font-weight:300;font-size:clamp(21px,2.15vw,34px);line-height:1.22;letter-spacing:-.015em;max-width:30ch;margin-top:clamp(24px,4vh,40px)}
+.body{padding-bottom:clamp(40px,8vh,96px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:24px;padding:26px 0;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row .k{font-size:13px;color:var(--mid);padding-top:4px}
+.w{white-space:pre}
+.row .v{font-size:17px;line-height:1.55;max-width:62ch}
+.row .v p+p{margin-top:12px}
+.row h3{font-weight:600;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;line-height:1.15}
+.row .meta{display:block;color:var(--mid);font-size:14px;margin-top:6px}
+.row ul.pts{margin-top:14px}
+.row ul.pts li{position:relative;padding-left:18px;color:#cfcfcf;font-size:15.5px;line-height:1.55}
+.row ul.pts li+li{margin-top:6px}
+.row ul.pts li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--mid)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags > span{font-size:13px;border:1px solid var(--rule);padding:5px 10px;border-radius:999px;color:#d6d6d6}
+.list li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px}
+.list li:first-child{border-top:0;padding-top:0}
+.list li > span:last-child{color:var(--mid);white-space:nowrap;font-size:14px}
+.big-link{font-weight:600;font-size:clamp(22px,2.7vw,40px);letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.big-link.mail{font-size:clamp(17px,2.05vw,32px)}
+.btn{display:inline-block;margin-top:16px;padding:11px 18px;border:1px solid var(--fg);border-radius:999px;font-weight:500;font-size:14px;transition:background .25s,color .25s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn+.btn{margin-left:8px}
+.next{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(28px,5vh,48px) 0;border-top:1px solid var(--rule)}
+.next small{display:block;font-size:13px;color:var(--mid);margin-bottom:10px}
+.next .go{display:block;font-weight:800;font-size:clamp(34px,5.4vw,88px);letter-spacing:-.05em;line-height:.95}
+.next .arrow{font-weight:300;font-size:clamp(34px,5.4vw,88px);line-height:.95;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.next:hover .arrow{transform:translateX(10px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:var(--block);color:var(--bg);
+  padding:10px 16px;font-size:13px;font-weight:500;border-radius:999px;transition:.35s cubic-bezier(.7,0,.2,1);pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .top{grid-template-columns:1fr;gap:40px}
+  .quote blockquote{max-width:18ch}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .dots{height:72px}
+  .dots-space{height:72px}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .cols ul:nth-child(1){grid-column:1;grid-row:1 / span 2}
+  .cols ul:nth-child(2){grid-column:2;grid-row:1}
+  .cols ul:nth-child(3){grid-column:2;grid-row:2}
+  .cols a{font-size:16px}
+  .cols li{padding:7px 0}
+  .brand{font-size:clamp(34px,11.4vw,100px);padding-top:48px}
+  .row{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .row .v{font-size:16px}
+  .bar .right .count{display:none}
+  .legal{gap:6px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  :root{--bg:#fff;--fg:#111;--mid:#555;--dim:#777;--rule:#ddd}
+  body{background:#fff;color:#111}
+.dots-space,  .dots,.bar,.next,.legal,.btn,.toast,.pg-head .idx{display:none!important}
+  .frame{min-height:0;padding:0}
+  .pg-head{padding:0 0 12px}
+  .pg-head h2{font-size:34px;letter-spacing:-.03em;color:#111}
+  .lead{font-size:14px;margin-top:6px;max-width:none}
+  .row{padding:10px 0;break-inside:avoid}
+  .row .v,.row ul.pts li,.list li{font-size:11.5px;color:#111}
+  .row h3{font-size:13px}
+  .row .meta{font-size:11px}
+  [data-r]{opacity:1!important}
+  .rv-layer{display:none!important}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js')</script>
+<main id="view" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* =====================================================================
+   CONTENT — edit everything on the site from here.
+   ===================================================================== */
+const SITE = {
+  name: 'Joel Scaria',
+  role: 'AI/ML Engineer',
+  quote: { text: 'What I cannot create, I do not understand.', by: 'Richard Feynman' },
+  email: 'joel.scaria@btech.christuniversity.in',
+  linkedin: 'https://www.linkedin.com/in/joelscariaa/',
+  github: 'https://github.com/joelscariaa',
+  whatsapp: '+91 85904 54647',
+  whatsappLink: 'https://wa.me/918590454647',
+  location: 'Bengaluru, India',
+  year: 2026
+};
+
+const PAGES = {
+  who: {
+    title: 'Who Am I',
+    lead: 'An engineering student from Kerala who likes building small, useful things with AI, and learning a little more each time one of them breaks.',
+    rows: [
+      { k: 'Hello', v: `<p>I'm Joel. I'm in the final year of a B.Tech in Artificial Intelligence and Machine Learning at CHRIST University, Bengaluru.</p>
+        <p>Most of what I've built tries to notice something: a camera that can tell when a driver is getting drowsy, a model that guesses a language from a handful of characters, a voice agent that answers the phone so a person doesn't have to.</p>
+        <p>I'm still learning, and I'd rather say that plainly. I care about work that is useful to someone specific, and I try to keep it simple enough to explain.</p>` },
+      { k: 'Based in', v: 'Bengaluru, India. From Kerala.' },
+      { k: 'Interested in', v: 'Machine learning, computer vision, generative AI and conversational agents.' },
+      { k: 'Languages', v: 'English, Malayalam and Tamil.' }
+    ]
+  },
+  education: {
+    title: 'Education',
+    lead: 'Where I studied, from school in Kerala to engineering in Bengaluru.',
+    rows: [
+      { k: '2023 — 2027', v: `<h3>CHRIST (Deemed to be University), Bengaluru</h3><span class="meta">B.Tech, Artificial Intelligence and Machine Learning · Expected May 2027</span><div class="tags"><span>CGPA 8.3 / 10</span></div>` },
+      { k: '2021 — 2023', v: `<h3>Aramia International Residential School, Mananthavady</h3><span class="meta">Higher Secondary (State Board)</span><div class="tags"><span>90%</span></div>` },
+      { k: '2019', v: `<h3>Carmel Giri English Medium School, Thalanji</h3><span class="meta">Class X (CBSE)</span><div class="tags"><span>79.5%</span></div>` }
+    ]
+  },
+  career: {
+    title: 'Career',
+    lead: 'Work I\'ve done so far, and the roles I\'ve taken on around campus.',
+    rows: [
+      { k: 'May — Jun 2026', v: `<h3>AI and Cloud Computing Intern</h3><span class="meta">SMEC Automation Pvt Ltd</span>
+        <ul class="pts">
+          <li>Designed, built and deployed an AI receptionist agent with Vapi, FastAPI, Python and Google Cloud.</li>
+          <li>Built voice-based conversation flows that answer customer questions and route requests with little human help.</li>
+          <li>Wrote the FastAPI backend and connected cloud-hosted AI components for real-time replies.</li>
+          <li>Deployed and monitored it on Google Cloud, cutting response times on routine customer calls.</li>
+        </ul>` },
+      { k: 'Leadership', v: `<ul class="list">
+          <li><span>Class Representative, CHRIST University</span><span>2023 — 2024</span></li>
+          <li><span>Student Member, University Media Team</span><span>2024</span></li>
+          <li><span>Volunteer, ADSE Department Club</span><span>2024</span></li>
+          <li><span>Service Learning Volunteer, Vibhinna India Foundation</span><span>2024 — 2025</span></li>
+        </ul>` }
+    ]
+  },
+  projects: {
+    title: 'Projects',
+    lead: 'Four projects across computer vision, forecasting, language and generative models.',
+    rows: [
+      { k: '01 · Jan — Mar 2025', v: `<h3>Driver Blink Alert System</h3><span class="meta">Python · OpenCV · Scikit-learn · Arduino</span>
+        <p style="margin-top:12px">A computer-vision system that watches for signs of drowsiness at the wheel and warns the driver in real time.</p>
+        <ul class="pts"><li>Tracked eye blinks and facial landmarks with OpenCV.</li><li>Compared Random Forest, SVM, Gradient Boosting and MLP models for fatigue detection.</li><li>Wired the prediction to an alert so the driver is notified straight away.</li></ul>` },
+      { k: '02 · Mar 2025', v: `<h3>Stock Price Prediction System</h3><span class="meta">Python · Django · SQLite · Bootstrap</span>
+        <p style="margin-top:12px">A web app that learns from historical market data to forecast price trends.</p>
+        <ul class="pts"><li>Django and SQLite backend for data processing and stored predictions.</li><li>Interactive dashboard for comparing real and predicted performance.</li><li>Preprocessing and feature work to improve forecast accuracy.</li></ul>` },
+      { k: '03 · Jul — Aug 2025', v: `<h3>Real-Time Language Detection</h3><span class="meta">Python · Scikit-learn · NLP</span>
+        <p style="margin-top:12px">Identifies the language of a piece of text from its character patterns.</p>
+        <ul class="pts"><li>Character n-gram features over multilingual datasets.</li><li>Evaluated with accuracy, precision and recall.</li><li>Built to plug into text-based applications.</li></ul>` },
+      { k: '04 · 2025', v: `<h3>GAN-Based Image Translation</h3><span class="meta">Python · PyTorch</span>
+        <p style="margin-top:12px">A generative adversarial network that translates between Monet paintings and photographs.</p>
+        <ul class="pts"><li>Trained on the Monet2Photo dataset.</li><li>Explored image synthesis and artistic style transfer.</li></ul>` },
+      { k: 'More', v: `<a class="ul" href="${SITE.github}" target="_blank" rel="noopener">See my code on GitHub ↗</a>` }
+    ]
+  },
+  achievements: {
+    title: 'Achievements',
+    lead: 'Awards, and the courses I\'ve finished along the way.',
+    rows: [
+      { k: 'Awards', v: `<ul class="list">
+          <li><span>1st Place, Infinix Digital Content Creation Challenge, CHRIST University</span><span>2025</span></li>
+          <li><span>3rd Place, Nexus Non-Tech Olympia, CHRIST University</span><span></span></li>
+        </ul>` },
+      { k: 'Certifications', v: `<ul class="list">
+          <li><span>Drone Technology and its Transformative Applications · L&amp;T EduTech</span><span>Mar 2026</span></li>
+          <li><span>Applied Industrial IoT · L&amp;T EduTech</span><span>Nov 2025</span></li>
+          <li><span>Building Generative AI Models with Amazon Bedrock (AWS) · Infosys Springboard</span><span>Jun 2025</span></li>
+          <li><span>AI-First Software Engineering · Infosys Springboard</span><span>Jun 2025</span></li>
+          <li><span>Introduction to OpenAI GPT Models · Infosys Springboard</span><span>Jun 2025</span></li>
+          <li><span>OpenAI Generative Pre-trained Transformers (GPT-3) · Infosys Springboard</span><span>Jun 2025</span></li>
+          <li><span>Introduction to Generative AI for Azure · Infosys Springboard</span><span>Jun 2025</span></li>
+          <li><span>Cybersecurity Job Simulation · Mastercard (Forage)</span><span>Jun 2025</span></li>
+          <li><span>Foundations of Prompt Engineering · Coursera (Vanderbilt University)</span><span>2025</span></li>
+          <li><span>Python Programming Fundamentals · MathWorks</span><span>Sep 2024</span></li>
+        </ul>` }
+    ]
+  },
+  skills: {
+    title: 'Skills',
+    lead: 'The tools I reach for, and the things I\'m comfortable working on.',
+    rows: [
+      { k: 'Languages and frameworks', v: tags('Python, Java, C, JavaScript, HTML, CSS, React.js, FastAPI, Django, MySQL, MongoDB, Git') },
+      { k: 'Domains', v: tags('Machine Learning, Deep Learning, Computer Vision, OpenCV, Generative AI, Prompt Engineering') },
+      { k: 'Cloud and AI tools', v: tags('Google Cloud, Vapi, PyTorch, Scikit-learn') },
+      { k: 'Working with people', v: tags('Leadership, Data Storytelling, Problem Solving, Cross-functional Collaboration, Public Speaking') },
+      { k: 'Spoken', v: 'English (fluent), Malayalam (native), Tamil (conversational).' }
+    ]
+  },
+  now: {
+    title: 'Now',
+    lead: 'What I\'m doing at the moment.',
+    rows: [
+      { k: 'Studying', v: `<p>I'm in the final year of my B.Tech in Artificial Intelligence and Machine Learning at CHRIST University, Bengaluru.</p>` },
+      { k: 'Researching', v: `<p>Outside my coursework, I'm researching different areas of AI: reading papers, testing ideas in small experiments, and working out which ones hold up.</p>` },
+      { k: 'Updated', v: 'December 2026' }
+    ]
+  },
+  resume: {
+    title: 'Resume',
+    lead: 'Final-year B.Tech student in AI and ML with hands-on work in machine learning, computer vision, generative AI and full-stack development.',
+    rows: null /* built from the other pages, see resumeRows() */
+  },
+  contact: {
+    title: 'Contact',
+    lead: 'Open to AI/ML internships, roles and collaborations. Email or WhatsApp is the quickest way to reach me.',
+    rows: [
+      { k: 'Email', v: `<a class="big-link mail ul" href="mailto:${SITE.email}">${SITE.email}</a><br><button class="btn" data-copy>Copy email</button>` },
+      { k: 'WhatsApp', v: `<a class="big-link ul" href="${SITE.whatsappLink}" target="_blank" rel="noopener">${SITE.whatsapp} ↗</a>` },
+      { k: 'LinkedIn', v: `<a class="big-link ul" href="${SITE.linkedin}" target="_blank" rel="noopener">in/joelscariaa ↗</a>` },
+      { k: 'GitHub', v: `<a class="big-link ul" href="${SITE.github}" target="_blank" rel="noopener">github.com/joelscariaa ↗</a>` },
+      { k: 'Location', v: SITE.location }
+    ]
+  }
+};
+
+/* Order of pages + the link columns on the home page (Set C, 11 links) */
+const ORDER = ['who','education','career','projects','achievements','skills','now','resume','contact'];
+const COLS = [
+  ['who','education','career','projects','achievements'],
+  ['skills','now','resume'],
+  ['contact', {label:'LinkedIn', href:SITE.linkedin}, {label:'GitHub', href:SITE.github}]
+];
+
+function tags(s){ return '<div class="tags" style="margin-top:0">' + s.split(',').map(t => `<span>${t.trim()}</span>`).join('') + '</div>'; }
+
+/* Logo mark: a small neural network (2 → 3 → 1) */
+const MARK = `<svg class="mark" viewBox="72 14 218 182" role="img" aria-label="Joel Scaria logo: a small neural network">
+  <g stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M100 62L100 140M100 62L181 107M100 62L182 173M100 140L181 37M100 140L181 107M181 37L262 122M181 107L262 122M182 173L262 122"/>
+  </g>
+  <g fill="currentColor"><circle cx="100" cy="62" r="24"/><circle cx="100" cy="140" r="25"/><circle cx="181" cy="37" r="20"/><circle cx="181" cy="107" r="20"/><circle cx="182" cy="173" r="20"/><circle cx="262" cy="122" r="25"/></g>
+</svg>`;
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const view = $('#view');
+
+function legal(){
+  return `<footer class="legal">
+    <span data-r>© ${SITE.year} ${SITE.name}. All rights reserved.</span>
+    <span data-r>${SITE.location}</span>
+    <a class="ul" href="mailto:${SITE.email}" data-r>${SITE.email}</a>
+  </footer>`;
+}
+
+function homeHTML(){
+  const col = c => '<ul>' + c.map(it => {
+    if (typeof it === 'string') return `<li><a class="ul" href="#/${it}" data-r>${PAGES[it].title}</a></li>`;
+    return `<li><a class="ul" href="${it.href}" target="_blank" rel="noopener" data-r>${it.label}<span class="ext" aria-hidden="true">↗</span></a></li>`;
+  }).join('') + '</ul>';
+  return `<canvas class="dots lava-full" aria-hidden="true"></canvas>
+  <div class="frame home">
+    <div class="dots-space" aria-hidden="true"></div>
+    <section class="top">
+      <figure class="quote">
+        <blockquote data-r>“${SITE.quote.text}”</blockquote>
+        <figcaption data-r>${SITE.quote.by}</figcaption>
+      </figure>
+      <nav class="cols" aria-label="Sections">${COLS.map(col).join('')}</nav>
+    </section>
+    <section class="brand">
+      <span data-r style="grid-column:1;grid-row:1;display:block;line-height:0">${MARK}</span>
+      <h1 data-r tabindex="-1">${SITE.name}</h1>
+      <p class="sub" data-r>${SITE.role}</p>
+    </section>
+    ${legal()}
+  </div>`;
+}
+
+function resumeRows(){
+  const P = PAGES;
+  return [
+    { k: 'Contact', v: `<p>${SITE.email}<br>linkedin.com/in/joelscariaa · github.com/joelscariaa<br>${SITE.location}</p>
+       <button class="btn" data-print>Save as PDF</button>` },
+    { k: 'Experience', v: P.career.rows[0].v },
+    ...P.projects.rows.slice(0,4).map(r => ({ k: 'Project', v: r.v })),
+    { k: 'Education', v: P.education.rows.map(r => r.v.replace(/<div class="tags">/,' <div class="tags" style="margin-top:8px">')).join('<div style="height:18px"></div>') },
+    { k: 'Skills', v: P.skills.rows.slice(0,3).map(r => r.v).join('<div style="height:10px"></div>') },
+    { k: 'Awards', v: P.achievements.rows[0].v },
+    { k: 'Certifications', v: P.achievements.rows[1].v },
+    { k: 'Leadership', v: P.career.rows[1].v },
+    { k: 'Languages', v: P.skills.rows[4].v }
+  ];
+}
+
+function pageHTML(id){
+  const p = PAGES[id], i = ORDER.indexOf(id);
+  const rows = id === 'resume' ? resumeRows() : p.rows;
+  const nextId = ORDER[i+1];
+  const next = nextId
+    ? `<a class="next" href="#/${nextId}"><span><small data-r>Next</small><span class="go" data-r>${PAGES[nextId].title}</span></span><span class="arrow" data-r aria-hidden="true">→</span></a>`
+    : `<a class="next" href="#/"><span><small data-r>Back to</small><span class="go" data-r>Index</span></span><span class="arrow" data-r aria-hidden="true">←</span></a>`;
+  return `<div class="frame page">
+    <canvas class="dots" aria-hidden="true"></canvas>
+    <header class="bar">
+      <a class="home-link" href="#/" aria-label="Home"><span data-r style="line-height:0">${MARK}</span><span data-r>${SITE.name}</span></a>
+      <div class="right"><span class="count" data-r>${String(i+1).padStart(2,'0')} / ${String(ORDER.length).padStart(2,'0')}</span><a class="ul" href="#/" data-r>← Index</a></div>
+    </header>
+    <section class="pg-head">
+      <span class="idx" data-r>${SITE.name} — ${SITE.role}</span>
+      <h2 data-r tabindex="-1">${p.title}</h2>
+      <p class="lead" data-r>${p.lead}</p>
+    </section>
+    <section class="body">
+      ${rows.map(r => `<div class="row"><div class="k" data-r>${r.k}</div><div class="v">${blockify(r.v)}</div></div>`).join('')}
+    </section>
+    ${next.replace('class="next"','class="next" style="color:inherit"')}
+    ${legal()}
+  </div>`;
+}
+
+/* Mark each readable block inside a row value as a reveal target */
+function blockify(html){
+  const t = document.createElement('div'); t.innerHTML = html;
+  const sel = 'h3,.meta,p,li,.tags span,.big-link,.btn,a.ul';
+  t.querySelectorAll(sel).forEach(el => { if (!el.closest('[data-r]') && !el.querySelector(sel)) el.setAttribute('data-r',''); });
+  // plain text values with no tags
+  if (!t.querySelector('[data-r]')) return `<span data-r style="display:inline">${html}</span>`;
+  return t.innerHTML;
+}
+
+/* =====================================================================
+   DOT STRIP (top of every page, like the reference)
+   ===================================================================== */
+/* A regular dot matrix with slow "lava lamp" blobs of light drifting
+   through it: dots inside a blob swell, brighten and bend gently around it.
+   The pointer adds one more soft blob when it's near the strip. */
+let dotCanvas = null, dotCtx = null, dotRAF = 0, dotW = 0, dotH = 0, grid = [];
+const LAVA = [];
+const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, k: 0, tk: 0 };
+(function seedLava(){
+  let s = 11; const r = () => (s = (s*16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 9; i++) LAVA.push({
+    fx: (0.010 + r()*0.016) * (i % 2 ? -1 : 1), fy: 0.22 + r()*0.26, px: r()*6.28, py: r()*6.28,
+    ax: 0.4 + r()*0.5, cx: (i + r()*0.6) / 9, rad: 0.42 + r()*0.36, sw: 0.35 + r()*0.3, ps: r()*6.28
+  });
+})();
+
+let FULL = false, dotGap = 15, masks = [];
+
+function initDots(){
+  dotCanvas = $('.dots', view); if (!dotCanvas) return;
+  FULL = dotCanvas.classList.contains('lava-full');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  dotW = dotCanvas.clientWidth; dotH = dotCanvas.clientHeight;
+  dotCanvas.width = Math.round(dotW*dpr); dotCanvas.height = Math.round(dotH*dpr);
+  dotCtx = dotCanvas.getContext('2d'); dotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  dotGap = FULL ? (dotW < 640 ? 16 : 19) : (dotW < 640 ? 13 : 15);
+  const gap = dotGap;
+  const rows = FULL ? Math.ceil(dotH / gap) + 1 : Math.max(4, Math.round(dotH / gap));
+  const top = FULL ? gap/2 : (dotH - (rows - 1)*gap) / 2;
+  grid = [];
+  for (let j = 0; j < rows; j++)
+    for (let x = -gap; x < dotW + gap*2; x += gap)
+      grid.push({ x: x + (j % 2 ? gap/2 : 0), y: top + j*gap, row: j, rows });
+  computeMasks();
+  cancelAnimationFrame(dotRAF);
+  if (REDUCED){ drawLava(0); return; }
+  const loop = t => { drawLava(t); dotRAF = requestAnimationFrame(loop); };
+  dotRAF = requestAnimationFrame(loop);
+}
+
+/* Home page: keep the dot field out of the text areas (page coordinates) */
+function computeMasks(){
+  masks = [];
+  if (!FULL) return;
+  const pad = dotW < 640 ? 14 : 24;
+  const add = r => { if (r && r.width) masks.push({ l: r.left - pad, r: r.right + pad, t: r.top + scrollY - pad, b: r.bottom + scrollY - pad*0 + pad }); };
+  const textRect = el => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); };
+  view.querySelectorAll('.quote, .cols ul, .brand h1, .brand .sub, .legal').forEach(el => add(textRect(el)));
+  const mk = view.querySelector('.brand .mark'); if (mk) add(mk.getBoundingClientRect());
+}
+
+function drawLava(t){
+  if (!dotCtx) return;
+  const T = t / 1000, ctx = dotCtx, w = dotW, h = dotH;
+  ctx.clearRect(0, 0, w, h);
+  // blobs: drift sideways, rise and sink, slowly breathe
+  const unit = FULL ? Math.max(90, Math.min(w, h)*0.3) : Math.max(h*1.15, 70);
+  const blobs = (FULL ? LAVA : LAVA.slice(0, 6)).map(b => {
+    const pad = unit*2.2, span = w + pad*2;
+    const x = ((((b.cx + T*b.fx*0.5) % 1) + 1) % 1) * span - pad + Math.sin(T*b.fx*6 + b.px)*unit*b.ax;
+    const y = h*0.5 + Math.sin(T*b.fy*(FULL ? 0.7 : 1) + b.py)*h*(FULL ? 0.48 : 0.62);
+    const r = unit * b.rad * (1 + Math.sin(T*b.sw + b.ps)*0.22);
+    return { x, y, r2: r*r };
+  });
+  pointer.x += (pointer.tx - pointer.x)*0.08; pointer.y += (pointer.ty - pointer.y)*0.08; pointer.k += (pointer.tk - pointer.k)*0.06;
+  if (pointer.k > 0.01) blobs.push({ x: pointer.x, y: pointer.y, r2: (unit*(FULL ? 0.42 : 0.5))**2 * pointer.k });
+  const drift = (T*5) % dotGap, sy = FULL ? scrollY : 0, feather = FULL ? 46 : 1;
+  const squash = FULL ? 1.05 : 1.6;
+  ctx.fillStyle = '#ededed';
+  for (const d of grid){
+    const x0 = d.x - drift, y0 = d.y;
+    // distance outside the nearest text area -> soft fade around text
+    let m = 1;
+    for (const r of masks){
+      const py = y0 + sy;
+      const dx = Math.max(r.l - x0, 0, x0 - r.r), dy = Math.max(r.t - py, 0, py - r.b);
+      const dd = Math.hypot(dx, dy);
+      if (dd < feather){ const q = dd / feather; m = Math.min(m, q*q*(3 - 2*q)); if (m <= 0) break; }
+    }
+    if (m <= 0.02) continue;
+    let f = 0, gx = 0, gy = 0;
+    for (const b of blobs){
+      const dx = x0 - b.x, dy = (y0 - b.y)*squash, q = dx*dx + dy*dy + 1;
+      const v = b.r2 / q; f += v; gx += dx*v/q; gy += dy*v/q;
+    }
+    // smooth threshold -> soft-edged "wax" with a bright core
+    const e = Math.min(1, Math.max(0, (f - 0.5) / 2.1));
+    const k = e*e*(3 - 2*e);
+    const fade = FULL ? 1 : 1 - Math.pow(d.row / Math.max(1, d.rows - 1), 2.2)*0.55;
+    const a = (FULL ? 0.15 + 0.72*k : 0.2 + 0.74*k) * fade * m;
+    if (a < 0.015) continue;
+    const rad = 0.7 + 1.5*k;
+    const push = Math.min(2.4, k*12);
+    const gl = Math.hypot(gx, gy) || 1;
+    ctx.globalAlpha = a;
+    ctx.beginPath(); ctx.arc(x0 + gx/gl*push, y0 + gy/gl*push*0.6, rad, 0, 6.2832); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+addEventListener('pointermove', e => {
+  if (!dotCanvas) return;
+  const r = dotCanvas.getBoundingClientRect();
+  const near = FULL || (e.clientY < r.bottom + 60 && e.clientY > r.top - 20);
+  pointer.tx = e.clientX - r.left; pointer.ty = e.clientY - r.top; pointer.tk = near ? 1 : 0;
+  if (pointer.x < -999){ pointer.x = pointer.tx; pointer.y = pointer.ty; }
+}, { passive: true });
+document.addEventListener('pointerleave', () => { pointer.tk = 0; });
+
+/* =====================================================================
+   BLOCK REVEAL — every text block starts covered by white blocks that
+   step away left-to-right, line by line (and cover again on page exit).
+   ===================================================================== */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function wrapWords(el){
+  if (el._wrapped) return; el._wrapped = true;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => {
+    if (!n.nodeValue.trim()) return;
+    const f = document.createDocumentFragment();
+    n.nodeValue.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) f.appendChild(document.createTextNode(part));
+      else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; f.appendChild(s); }
+    });
+    n.parentNode.replaceChild(f, n);
+  });
+}
+
+function measureLines(el){
+  const er = el.getBoundingClientRect();
+  const ws = el.querySelectorAll('.w');
+  const out = [];
+  ws.forEach(w => {
+    if (w.closest('.rv-layer')) return;
+    const r = w.getBoundingClientRect(); if (!r.width) return;
+    const t = r.top - er.top, b = r.bottom - er.top, l = r.left - er.left, rr = r.right - er.left;
+    const ln = out.find(x => Math.abs(x.t - t) < r.height*0.45);
+    if (!ln) out.push({ t, b, l, r: rr });
+    else { ln.l = Math.min(ln.l, l); ln.r = Math.max(ln.r, rr); ln.t = Math.min(ln.t, t); ln.b = Math.max(ln.b, b); }
+  });
+  if (!out.length && er.width) out.push({ t: 0, b: er.height, l: 0, r: er.width });
+  return out.sort((a, b) => a.t - b.t);
+}
+
+function buildCells(el){
+  wrapWords(el);
+  el.classList.add('rv-host');
+  const old = el.querySelector(':scope > .rv-layer'); if (old) old.remove();
+  const layer = document.createElement('span');
+  layer.className = 'rv-layer'; layer.setAttribute('aria-hidden', 'true');
+  const cells = [];
+  measureLines(el).forEach((ln, li) => {
+    const h = ln.b - ln.t, padY = h*0.07, padX = Math.min(8, h*0.1);
+    const c = document.createElement('span'); c.className = 'rv-cell';
+    c.style.cssText = `left:${(ln.l - padX).toFixed(1)}px;top:${(ln.t - padY).toFixed(1)}px;width:${(ln.r - ln.l + padX*2).toFixed(1)}px;height:${(h + padY*2).toFixed(1)}px`;
+    layer.appendChild(c); cells.push({ c, li, ci: 0 });
+  });
+  el.appendChild(layer);
+  return { layer, cells };
+}
+
+const EASE = 'cubic-bezier(.83,0,.17,1)';
+function revealIn(el, base = 0){
+  if (el._revealed) return 0; el._revealed = true;
+  if (REDUCED){ el.classList.add('rv-ready'); return 0; }
+  const { layer, cells } = buildCells(el);
+  el.classList.add('rv-ready');
+  let end = 0;
+  cells.forEach(({ c, li, ci }) => {
+    const d = base + li*130, dur = 780;
+    end = Math.max(end, d + dur);
+    c.style.transformOrigin = '100% 50%';
+    c.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: dur, delay: d, easing: EASE, fill: 'both' });
+  });
+  setTimeout(() => layer.remove(), end + 60);
+  return end;
+}
+
+function coverOut(){
+  if (REDUCED) return Promise.resolve();
+  const els = [...view.querySelectorAll('[data-r].rv-ready')].filter(el => {
+    const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width;
+  });
+  let end = 0;
+  els.forEach((el, i) => {
+    const { cells } = buildCells(el);
+    cells.forEach(({ c, li, ci }) => {
+      const d = Math.min(630, i*22 + li*75), dur = 520;
+      end = Math.max(end, d + dur);
+      c.style.transformOrigin = '0 50%';
+      c.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: dur, delay: d, easing: EASE, fill: 'both' });
+    });
+  });
+  return sleep(end + 90);
+}
+
+let io = null;
+function startReveals(hold){
+  if (io) io.disconnect();
+  const els = [...view.querySelectorAll('[data-r]')];
+  const inView = [], later = [];
+  els.forEach(el => { const r = el.getBoundingClientRect(); (r.top < innerHeight*0.98 && r.bottom > 0 ? inView : later).push(el); });
+  // reading order: top-to-bottom, then left-to-right
+  inView.sort((a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return (Math.abs(A.top - B.top) < 8 ? A.left - B.left : A.top - B.top); });
+  inView.forEach((el, i) => revealIn(el, hold + Math.min(i*82, 1350)));
+  io = new IntersectionObserver(entries => {
+    let k = 0;
+    entries.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); revealIn(e.target, 60 + (k++)*90); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+  later.forEach(el => io.observe(el));
+}
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+let first = true, busy = false;
+function routeId(){ const id = location.hash.replace(/^#\/?/, ''); return PAGES[id] ? id : 'home'; }
+
+function render(id){
+  view.innerHTML = id === 'home' ? homeHTML() : pageHTML(id);
+  document.title = id === 'home' ? `${SITE.name} — ${SITE.role}` : `${PAGES[id].title} — ${SITE.name}`;
+  initDots();
+  const lf = view.querySelector('.lava-full'); if (lf) requestAnimationFrame(() => requestAnimationFrame(() => lf.classList.add('on')));
+  const h = view.querySelector('h1,h2'); if (h && !first) h.focus({ preventScroll: true });
+}
+
+async function go(){
+  if (busy) return; busy = true;
+  const id = routeId();
+  if (first){
+    render(id);
+    await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), sleep(1600)]);
+    computeMasks();
+    startReveals(520);
+    first = false;
+  } else {
+    const lf = view.querySelector('.lava-full'); if (lf) lf.classList.remove('on');
+    await coverOut();
+    render(id);
+    window.scrollTo(0, 0);
+    startReveals(140);
+  }
+  busy = false;
+  if (routeId() !== id) go();
+}
+addEventListener('hashchange', go);
+go();
+
+/* small interactions */
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); };
+document.addEventListener('click', async e => {
+  if (e.target.closest('[data-copy]')){
+    try { await navigator.clipboard.writeText(SITE.email); toast('Email copied'); } catch { toast(SITE.email); }
+  }
+  if (e.target.closest('[data-print]')) window.print();
+});
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(initDots, 150); });
+</script>
+</body>
+</html>
