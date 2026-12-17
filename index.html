@@ -56,8 +56,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- home ---------- */
 .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);gap:32px;padding-top:clamp(28px,6vh,64px)}
-.quote blockquote{font-weight:300;font-size:clamp(24px,2.35vw,38px);line-height:1.14;letter-spacing:-.018em;max-width:15ch}
-.quote figcaption{margin-top:18px;font-size:13px;color:var(--mid);letter-spacing:.01em}
+.quote{font-size:clamp(24px,2.35vw,38px);width:100%;max-width:15ch;align-self:start}
+.quote blockquote{font-weight:300;line-height:1.14;letter-spacing:-.018em}
+.quote-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.shuffle{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.28);color:var(--fg);
+  transition:border-color .25s,transform .25s cubic-bezier(.7,0,.2,1)}
+.shuffle svg{width:17px;height:17px;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.shuffle:hover,.shuffle:focus-visible{border-color:var(--fg)}
+.shuffle:hover svg,.shuffle:focus-visible svg{transform:rotate(180deg)}
+.shuffle:active{transform:scale(.88)}
+.shuffle:focus-visible{border-radius:50%}
+.quote figcaption{font-size:13px;color:var(--mid);letter-spacing:.01em}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .cols li{line-height:1;padding:5px 0}
 .cols a{font-weight:600;font-size:15px;letter-spacing:-.005em;color:var(--fg)}
@@ -115,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .top{grid-template-columns:1fr;gap:40px}
-  .quote blockquote{max-width:18ch}
+  .quote{max-width:18ch}
 }
 @media (max-width:640px){
   body{font-size:15px}
@@ -401,7 +410,10 @@ function homeHTML(){
     <section class="top">
       <figure class="quote">
         <blockquote data-r>“${SITE.quote.text}”</blockquote>
-        <figcaption data-r>${SITE.quote.by}</figcaption>
+        <div class="quote-foot">
+          <figcaption data-r>${SITE.quote.by}</figcaption>
+          <span data-r style="line-height:0;border-radius:50%"><button type="button" class="shuffle" data-shuffle aria-label="Show another quote" title="Another quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></span>
+        </div>
       </figure>
       <nav class="cols" aria-label="Sections">${COLS.map(col).join('')}</nav>
     </section>
@@ -718,6 +730,30 @@ async function go(){
 addEventListener('hashchange', go);
 go();
 
+/* swap the quote behind the same white-block wipe used for page changes */
+let shuffling = false;
+async function shuffleQuote(){
+  const q = view.querySelector('.quote blockquote'), by = view.querySelector('.quote figcaption');
+  if (shuffling || busy || !q || !by) return;
+  shuffling = true;
+  SITE.quote = pickQuote();
+  if (!REDUCED){
+    let end = 0;
+    [q, by].forEach(el => buildCells(el).cells.forEach(({ c, li }) => {
+      const d = li*60, dur = 380;
+      end = Math.max(end, d + dur);
+      c.style.transformOrigin = '0 50%';
+      c.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: dur, delay: d, easing: EASE, fill: 'both' });
+    }));
+    await sleep(end + 40);
+  }
+  q.textContent = `“${SITE.quote.text}”`;
+  by.textContent = SITE.quote.by;
+  [q, by].forEach(el => { el._wrapped = el._revealed = false; if (el.isConnected) revealIn(el); });
+  computeMasks();
+  shuffling = false;
+}
+
 /* small interactions */
 const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); };
 document.addEventListener('click', async e => {
@@ -725,6 +761,7 @@ document.addEventListener('click', async e => {
     try { await navigator.clipboard.writeText(SITE.email); toast('Email copied'); } catch { toast(SITE.email); }
   }
   if (e.target.closest('[data-print]')) window.print();
+  if (e.target.closest('[data-shuffle]')) shuffleQuote();
 });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(initDots, 150); });
 </script>
