@@ -162,10 +162,72 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* =====================================================================
    CONTENT — edit everything on the site from here.
    ===================================================================== */
+/* One of these is picked at random on every page load. Add or remove lines freely. */
+const QUOTES = [
+  { text: 'What I cannot create, I do not understand.', by: 'Richard Feynman' },
+  { text: 'The first principle is that you must not fool yourself.', by: 'Richard Feynman' },
+  { text: 'We can only see a short distance ahead, but we can see plenty there that needs to be done.', by: 'Alan Turing' },
+  { text: 'The best way to predict the future is to invent it.', by: 'Alan Kay' },
+  { text: 'Simplicity is prerequisite for reliability.', by: 'Edsger W. Dijkstra' },
+  { text: 'Premature optimization is the root of all evil.', by: 'Donald Knuth' },
+  { text: 'Talk is cheap. Show me the code.', by: 'Linus Torvalds' },
+  { text: 'All models are wrong, but some are useful.', by: 'George E. P. Box' },
+  { text: 'The purpose of computing is insight, not numbers.', by: 'Richard Hamming' },
+  { text: 'Controlling complexity is the essence of computer programming.', by: 'Brian Kernighan' },
+  { text: 'Make it work, make it right, make it fast.', by: 'Kent Beck' },
+  { text: 'Adding manpower to a late software project makes it later.', by: 'Fred Brooks' },
+  { text: 'Nothing in life is to be feared, it is only to be understood.', by: 'Marie Curie' },
+  { text: 'Chance favours only the prepared mind.', by: 'Louis Pasteur' },
+  { text: 'If I have seen further, it is by standing on the shoulders of giants.', by: 'Isaac Newton' },
+  { text: 'It is a capital mistake to theorise before one has data.', by: 'Sherlock Holmes (Arthur Conan Doyle)' },
+  { text: 'Ignorance more frequently begets confidence than does knowledge.', by: 'Charles Darwin' },
+  { text: 'It is by logic that we prove, but by intuition that we discover.', by: 'Henri Poincaré' },
+  { text: 'Science is built up of facts, as a house is built of stones.', by: 'Henri Poincaré' },
+  { text: 'Seek simplicity and distrust it.', by: 'Alfred North Whitehead' },
+  { text: 'Work. Finish. Publish.', by: 'Michael Faraday' },
+  { text: 'Knowledge itself is power.', by: 'Francis Bacon' },
+  { text: 'I think, therefore I am.', by: 'René Descartes' },
+  { text: 'The heart has its reasons, of which reason knows nothing.', by: 'Blaise Pascal' },
+  { text: 'The best is the enemy of the good.', by: 'Voltaire' },
+  { text: 'Well done is better than well said.', by: 'Benjamin Franklin' },
+  { text: 'Little strokes fell great oaks.', by: 'Benjamin Franklin' },
+  { text: 'Nothing great was ever achieved without enthusiasm.', by: 'Ralph Waldo Emerson' },
+  { text: 'Our life is frittered away by detail.', by: 'Henry David Thoreau' },
+  { text: 'Great works are performed not by strength but by perseverance.', by: 'Samuel Johnson' },
+  { text: 'We know what we are, but know not what we may be.', by: 'William Shakespeare' },
+  { text: 'Our doubts are traitors.', by: 'William Shakespeare' },
+  { text: 'To strive, to seek, to find, and not to yield.', by: 'Alfred Tennyson' },
+  { text: 'He who has a why to live can bear almost any how.', by: 'Friedrich Nietzsche' },
+  { text: 'Arise, awake, and stop not till the goal is reached.', by: 'Swami Vivekananda' },
+  { text: 'Learning without thought is labour lost.', by: 'Confucius' },
+  { text: 'The journey of a thousand li commences with a single step.', by: 'Laozi' },
+  { text: 'What we have to learn to do, we learn by doing.', by: 'Aristotle' },
+  { text: 'While we teach, we learn.', by: 'Seneca' },
+  { text: 'It is not that we have a short time to live, but that we waste much of it.', by: 'Seneca' },
+  { text: 'No great thing is created suddenly.', by: 'Epictetus' },
+  { text: 'Waste no more time arguing what a good man should be. Be one.', by: 'Marcus Aurelius' },
+  { text: 'Nature loves to hide.', by: 'Heraclitus' },
+  { text: 'Life is short, the art long.', by: 'Hippocrates' },
+  { text: 'Dare to be wise.', by: 'Horace' },
+  { text: 'They can because they think they can.', by: 'Virgil' },
+  { text: 'Dripping water hollows out stone.', by: 'Ovid' },
+  { text: 'While there is life, there is hope.', by: 'Cicero' },
+  { text: 'Imagination is more important than knowledge.', by: 'Albert Einstein' },
+  { text: 'The important thing is not to stop questioning.', by: 'Albert Einstein' }
+];
+
+function pickQuote() {
+  let last = -1, i;
+  try { last = Number(localStorage.getItem('quoteIndex') ?? -1); } catch (e) {}
+  do { i = Math.floor(Math.random() * QUOTES.length); } while (i === last && QUOTES.length > 1);
+  try { localStorage.setItem('quoteIndex', i); } catch (e) {}
+  return QUOTES[i];
+}
+
 const SITE = {
   name: 'Joel Scaria',
   role: 'AI/ML Engineer',
-  quote: { text: 'What I cannot create, I do not understand.', by: 'Richard Feynman' },
+  quote: pickQuote(),
   email: 'joel.scaria@btech.christuniversity.in',
   linkedin: 'https://www.linkedin.com/in/joelscariaa/',
   github: 'https://github.com/joelscariaa',
